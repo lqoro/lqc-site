@@ -1,0 +1,35 @@
+/* Look of the liked preview: one calm ground, one mono type, nothing fixed or layered. */
+@font-face { font-family: DM Mono; src: url(DMMono.woff2) format("woff2"); font-display: swap; } /* OFL, OFL-dmmono.txt */
+:root { --ground: #f4f3f0; --ink: #000; --quiet: #5f5f5f; --edge: max(16px, env(safe-area-inset-left), env(safe-area-inset-right)); --type: clamp(12px, 3.6vw, 16px); --tap: 44px; }
+@media (min-width: 701px) { :root { --edge: max(24px, env(safe-area-inset-left), env(safe-area-inset-right)); } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--ground); color: var(--ink); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; font: 400 var(--type)/1.4 DM Mono, ui-monospace, monospace; text-transform: uppercase; }
+img, canvas { display: block; }
+button, input { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; min-height: var(--tap); }
+button { text-transform: inherit; cursor: pointer; padding: 0 12px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+header, footer { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 12px var(--edge); }
+header { padding-top: max(12px, env(safe-area-inset-top)); }
+.sound { margin-right: -12px; } .sound span { display: inline-block; width: 3ch; text-align: left; }
+footer { justify-content: center; color: var(--quiet); padding: 0 var(--edge) max(4px, env(safe-area-inset-bottom)); min-height: 48px; }
+
+main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--edge); overflow-x: clip; }
+/* svh, so the phone keyboard and the address bar never resize the hoodie */
+.piece { display: grid; width: min(118vw, 62vh); width: min(118vw, 62svh); min-width: 300px; margin: 0 -18vw; aspect-ratio: 1; animation: hover 6s ease-in-out infinite alternate; }
+.piece > * { grid-area: 1 / 1; width: 100%; height: 100%; } canvas { opacity: 0; } .live canvas { opacity: 1; } .live img { opacity: 0; }
+@keyframes hover { from { transform: translateY(1.6%); } to { transform: translateY(-1.6%); } }
+.paused .piece { animation-play-state: paused; }
+h1 { font: inherit; font-size: clamp(16px, 4.8vw, 22px); margin: 0 0 16px; }
+
+form { width: min(100%, 440px); position: relative; }
+.row { display: flex; border: 1px solid var(--ink); background: #fff; }
+input { flex: 1; min-width: 0; padding: 0 12px; font-size: 16px; } /* under 16px an iPhone zooms in */
+input::placeholder { color: var(--quiet); opacity: 1; }
+.row:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; } .row input:focus-visible { outline: 0; }
+.row button { background: var(--ink); color: var(--ground); white-space: nowrap; min-height: 48px; } .row button:focus-visible { outline: 2px solid #fff; outline-offset: -5px; } .row button[aria-disabled] { opacity: .6; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#said { min-height: 1.4em; margin-top: 10px; } #note { color: var(--quiet); font-size: 12px; margin-top: 4px; text-transform: none; text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) { .piece { animation: none; } }

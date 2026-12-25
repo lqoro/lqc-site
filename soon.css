@@ -11,18 +11,18 @@ button { text-transform: inherit; cursor: pointer; padding: 0 12px; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 [hidden] { display: none !important; }
 
-header, footer { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 12px var(--edge); }
+header { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 12px var(--edge); }
 header { padding-top: max(12px, env(safe-area-inset-top)); }
 .sound { margin-right: -12px; } .sound span { display: inline-block; width: 3ch; text-align: left; }
-footer { justify-content: center; color: var(--quiet); padding: 0 var(--edge) max(4px, env(safe-area-inset-bottom)); min-height: 48px; }
+.pause { min-width: calc(5ch + 24px); }
 
-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--edge); overflow-x: clip; }
+main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--edge) max(48px, env(safe-area-inset-bottom)); overflow-x: clip; }
 /* svh, so the phone keyboard and the address bar never resize the hoodie */
 .piece { display: grid; width: min(118vw, 62vh); width: min(118vw, 62svh); min-width: 300px; margin: 0 -18vw; aspect-ratio: 1; animation: hover 6s ease-in-out infinite alternate; }
 .piece > * { grid-area: 1 / 1; width: 100%; height: 100%; } canvas { opacity: 0; } .live canvas { opacity: 1; } .live img { opacity: 0; }
 @keyframes hover { from { transform: translateY(1.6%); } to { transform: translateY(-1.6%); } }
 .paused .piece { animation-play-state: paused; }
-h1 { font: inherit; font-size: clamp(16px, 4.8vw, 22px); margin: 0 0 16px; }
+h1 { font: inherit; font-size: clamp(16px, 4.8vw, 22px); margin: 12px 0 16px; }
 
 form { width: min(100%, 440px); position: relative; }
 .row { display: flex; border: 1px solid var(--ink); background: #fff; }

@@ -31,5 +31,5 @@ input::placeholder { color: var(--quiet); opacity: 1; }
 .row:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; } .row input:focus-visible { outline: 0; }
 .row button { background: var(--ink); color: var(--ground); white-space: nowrap; min-height: 48px; } .row button:focus-visible { outline: 2px solid #fff; outline-offset: -5px; } .row button[aria-disabled] { opacity: .6; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-#said { min-height: 1.4em; margin-top: 10px; } #note { color: var(--quiet); font-size: 12px; margin-top: 4px; text-transform: none; text-wrap: balance; }
+#said { min-height: 1.4em; margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) { .piece { animation: none; } }

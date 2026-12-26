@@ -33,3 +33,13 @@ input::placeholder { color: var(--quiet); opacity: 1; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #said { min-height: 1.4em; margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) { .piece { animation: none; } }
+
+/* the privacy link and its page */
+a { color: inherit; text-underline-offset: 5px; }
+.privacy a { display: inline-block; min-height: var(--tap); line-height: var(--tap); padding: 0 12px; color: var(--quiet); }
+.policy { justify-content: flex-start; text-align: left; text-transform: none; }
+.policy article { width: min(100%, 640px); }
+.policy h1 { margin: 12px 0 0; text-transform: uppercase; }
+.policy h2 { font: inherit; margin-top: 24px; text-transform: uppercase; }
+.policy p { margin-top: 12px; }
+header a { display: inline-block; min-width: var(--tap); min-height: var(--tap); }

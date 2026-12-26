@@ -40,6 +40,7 @@ form { flex: none; height: calc(60px + 1.4em + var(--tap)); } /* its height at r
 /* the privacy link and its page */
 a { color: inherit; text-underline-offset: 5px; }
 .privacy a { display: inline-block; min-height: var(--tap); line-height: var(--tap); padding: 0 12px; color: var(--quiet); }
+.note a { display: block; padding: 14px 0; font-size: 12px; color: var(--quiet); text-transform: none; }
 .policy { justify-content: flex-start; text-align: left; text-transform: none; }
 .policy article { width: min(100%, 640px); }
 .policy h1 { margin: 12px 0 0; text-transform: uppercase; }
